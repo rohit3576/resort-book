@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React, { memo, useEffect, useState } from "react";
 import {
   ArrowRight,
   Car,
@@ -25,51 +25,69 @@ import {
 import { AnimatePresence, motion, useScroll, useTransform } from "framer-motion";
 
 const images = {
-  hero: "/media/eveing.jpg",
-  about: "/media/1.jpg",
-  cove: "/media/3.jpg",
-  cabin: "/media/4.jpg",
-  suite: "/media/premium bedroom.jpg"
+  heroPoster: "/media/optimized/hero-poster-1440.webp",
+  about: "/media/optimized/forest-lounge-1280.webp",
+  cove: "/media/optimized/riverside-escape-1280.webp",
+  cabin: "/media/optimized/forest-cabin-1280.webp",
+  suite: "/media/optimized/premium-bedroom-1280.webp"
 };
 
 const videos = {
-  heroDesktop: "/media/hero-sunrise-1080.mp4",
-  heroMobile: "/media/hero-sunrise-360.mp4"
+  heroDesktop: "/media/optimized/hero-sunrise-1080-lite.mp4",
+  heroMobile: "/media/optimized/hero-sunrise-mobile-lite.mp4"
+};
+
+const asset = (slug, width, height) => ({
+  src: `/media/optimized/${slug}-1280.webp`,
+  srcSet: `/media/optimized/${slug}-720.webp 720w, /media/optimized/${slug}-1280.webp 1280w`,
+  width,
+  height
+});
+
+const imageAssets = {
+  forestLounge: asset("forest-lounge", 1280, 854),
+  poolDeck: asset("pool-deck", 1280, 1706),
+  riversideEscape: asset("riverside-escape", 1280, 1706),
+  forestCabin: asset("forest-cabin", 1280, 854),
+  premiumBedroom: asset("premium-bedroom", 1280, 854),
+  natureTrails: asset("nature-trails", 1280, 1920),
+  campfireNights: asset("campfire-nights", 1280, 1920),
+  mountainEvening: asset("mountain-evening", 1280, 856),
+  localFood: asset("local-food", 1280, 1920),
+  sunriseSpots: asset("sunrise-spots", 1280, 856),
+  trekking: asset("trekking", 1280, 854),
+  waterfalls: asset("waterfalls", 1280, 1920)
 };
 
 const gallery = [
-  ["Forest arrival lounge", "/media/1.jpg"],
-  ["Sunlit pool deck", "/media/2.jpg"],
-  ["Riverside escape", "/media/3.jpg"],
-  ["Cozy forest cabin", "/media/4.jpg"],
-  ["Premium bedroom", "/media/premium bedroom.jpg"],
-  ["Nature trail", "/media/Nature Trails.jpg"],
-  ["Bonfire night", "/media/Campfire Nights.jpg"],
-  ["Mountain patio", "/media/eveing.jpg"],
-  ["Local delicacies", "/media/Local Food.jpg"],
-  ["Sunrise viewpoints", "/media/Sunrise Spots.jpg"],
-  ["Forest trekking", "/media/Trekking.jpg"],
-  ["Hidden waterfalls", "/media/Waterfalls.jpg"]
+  ["Forest arrival lounge", imageAssets.forestLounge],
+  ["Sunlit pool deck", imageAssets.poolDeck],
+  ["Riverside escape", imageAssets.riversideEscape],
+  ["Cozy forest cabin", imageAssets.forestCabin],
+  ["Premium bedroom", imageAssets.premiumBedroom],
+  ["Bonfire night", imageAssets.campfireNights],
+  ["Sunrise viewpoints", imageAssets.sunriseSpots],
+  ["Hidden waterfalls", imageAssets.waterfalls]
 ];
 
 const rooms = [
   {
     title: "Forest Canopy Cottage",
-    image: images.cabin,
+    image: imageAssets.forestCabin,
     description: "A private wood-lined cottage wrapped in old trees and morning birdsong.",
     features: ["King bed", "Private deck", "Outdoor shower"],
     price: "Rs. 8,500"
   },
   {
     title: "Valley View Suite",
-    image: images.suite,
+    image: imageAssets.premiumBedroom,
     description: "A serene suite with cinematic valley views and a deep soaking bath.",
     features: ["Panoramic view", "Bathtub", "Breakfast included"],
     price: "Rs. 12,000"
   },
   {
     title: "Riverside Hideaway",
-    image: images.cove,
+    image: imageAssets.riversideEscape,
     description: "A quiet retreat near flowing water, ideal for slow weekends and long conversations.",
     features: ["River walk", "Fireplace", "Pet friendly"],
     price: "Rs. 10,500"
@@ -89,12 +107,10 @@ const amenities = [
 ];
 
 const experiences = [
-  ["Trekking", "Guided ridge walks through shaded forest paths.", "/media/Trekking.jpg"],
-  ["Campfire Nights", "Slow evenings with warm drinks, stories, and stars.", "/media/Campfire Nights.jpg"],
-  ["Waterfalls", "Seasonal waterfall visits a short scenic drive away.", "/media/Waterfalls.jpg"],
-  ["Local Food", "Regional meals made with fresh nearby produce.", "/media/Local Food.jpg"],
-  ["Nature Trails", "Quiet self-led walks for photographers and bird lovers.", "/media/Nature Trails.jpg"],
-  ["Sunrise Spots", "Private viewpoints for golden, unhurried mornings.", "/media/Sunrise Spots.jpg"]
+  ["Trekking", "Guided ridge walks through shaded forest paths.", imageAssets.trekking],
+  ["Campfire Nights", "Slow evenings with warm drinks, stories, and stars.", imageAssets.campfireNights],
+  ["Waterfalls", "Seasonal waterfall visits a short scenic drive away.", imageAssets.waterfalls],
+  ["Local Food", "Regional meals made with fresh nearby produce.", imageAssets.localFood]
 ];
 
 const testimonials = [
@@ -104,9 +120,26 @@ const testimonials = [
 ];
 
 const fadeUp = {
-  hidden: { opacity: 0, y: 28 },
+  hidden: { opacity: 0, y: 18 },
   visible: { opacity: 1, y: 0 }
 };
+
+const OptimizedImage = memo(function OptimizedImage({ image, alt, className = "", loading = "lazy", sizes = "100vw", ...props }) {
+  return (
+    <img
+      src={image.src}
+      srcSet={image.srcSet}
+      sizes={sizes}
+      width={image.width}
+      height={image.height}
+      alt={alt}
+      loading={loading}
+      decoding="async"
+      className={className}
+      {...props}
+    />
+  );
+});
 
 function Reveal({ children, className = "", delay = 0 }) {
   return (
@@ -114,8 +147,8 @@ function Reveal({ children, className = "", delay = 0 }) {
       variants={fadeUp}
       initial="hidden"
       whileInView="visible"
-      viewport={{ once: true, margin: "-80px" }}
-      transition={{ duration: 0.75, ease: [0.22, 1, 0.36, 1], delay }}
+      viewport={{ once: true, margin: "-60px" }}
+      transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1], delay }}
       className={className}
     >
       {children}
@@ -154,7 +187,7 @@ function Navbar() {
       <nav
         className={`mx-auto flex h-14 max-w-6xl items-center justify-between rounded-full border px-3 shadow-soft transition duration-500 sm:h-16 sm:px-4 lg:h-[4.4rem] lg:px-6 ${
           scrolled
-            ? "border-white/18 bg-[rgba(243,238,228,0.82)] text-forest backdrop-blur-xl"
+            ? "border-white/18 bg-[rgba(243,238,228,0.86)] text-forest backdrop-blur-md"
             : "border-white/16 bg-[rgba(16,27,21,0.26)] text-linen backdrop-blur-lg"
         }`}
       >
@@ -255,53 +288,53 @@ function Navbar() {
 
 function Hero() {
   const { scrollY } = useScroll();
-  const y = useTransform(scrollY, [0, 700], [0, 150]);
+  const y = useTransform(scrollY, [0, 700], [0, 96]);
   const [parallax, setParallax] = useState(false);
-  const [mobileVideo, setMobileVideo] = useState(false);
+  const [videoReady, setVideoReady] = useState(false);
 
   useEffect(() => {
-    const media = window.matchMedia("(min-width: 1024px)");
-    const mobileMedia = window.matchMedia("(max-width: 767px)");
-    const update = () => {
-      setParallax(media.matches);
-      setMobileVideo(mobileMedia.matches);
-    };
+    const media = window.matchMedia("(min-width: 1024px) and (pointer: fine)");
+    const update = () => setParallax(media.matches);
     update();
     media.addEventListener("change", update);
-    mobileMedia.addEventListener("change", update);
-    return () => {
-      media.removeEventListener("change", update);
-      mobileMedia.removeEventListener("change", update);
-    };
+    return () => media.removeEventListener("change", update);
   }, []);
 
   return (
     <section id="home" className="relative min-h-dvh overflow-hidden bg-forest text-linen">
+      <div
+        className={`absolute inset-0 bg-cover bg-center warm-grade transition-opacity duration-500 ${
+          videoReady ? "opacity-0" : "opacity-100"
+        }`}
+        style={{ backgroundImage: `url(${images.heroPoster})` }}
+        aria-hidden="true"
+      />
       <motion.video
-        key={mobileVideo ? "mobile" : "desktop"}
         autoPlay
         muted
         loop
         playsInline
-        preload="metadata"
+        preload="auto"
         disablePictureInPicture
-        poster={images.hero}
-        className="absolute inset-0 h-full w-full object-cover warm-grade"
-        style={parallax ? { y, scale: 1.1 } : { scale: 1.02 }}
+        poster={images.heroPoster}
+        onLoadedData={() => setVideoReady(true)}
+        onCanPlay={() => setVideoReady(true)}
+        className={`absolute inset-0 h-full w-full object-cover warm-grade transition-opacity duration-500 ${
+          videoReady ? "opacity-100" : "opacity-0"
+        }`}
+        style={parallax ? { y, scale: 1.06 } : { scale: 1.01 }}
       >
-        <source src={mobileVideo ? videos.heroMobile : videos.heroDesktop} type="video/mp4" />
+        <source src={videos.heroMobile} type="video/mp4" media="(max-width: 767px)" />
+        <source src={videos.heroDesktop} type="video/mp4" />
       </motion.video>
-      <img src={images.hero} alt="Luxury nature resort surrounded by forest" className="absolute inset-0 -z-10 h-full w-full object-cover warm-grade" aria-hidden="true" />
       <div className="absolute inset-0 cinematic-overlay z-0" />
       <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(7,12,10,0.45)_0%,rgba(10,18,15,0.35)_18%,rgba(12,20,17,0.65)_52%,rgba(16,28,22,0.95)_100%)]" />
-      <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_28%,rgba(212,170,111,0.25),transparent_34%),radial-gradient(circle_at_16%_18%,rgba(168,181,155,0.2),transparent_24%)]" />
-      <div className="absolute left-[8%] top-[20%] hidden size-44 rounded-full bg-sage/18 blur-2xl md:block" />
-      <div className="absolute bottom-[14%] right-[10%] hidden size-56 rounded-full bg-clay/16 blur-2xl md:block" />
+      <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_28%,rgba(212,170,111,0.18),transparent_32%),radial-gradient(circle_at_16%_18%,rgba(168,181,155,0.14),transparent_22%)]" />
       <div className="relative z-10 flex min-h-dvh items-center px-4 pb-24 pt-28 sm:px-5 sm:pt-32 lg:pt-24">
         <motion.div
-          initial={{ opacity: 0, y: 28 }}
+          initial={{ opacity: 0, y: 18 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.95, ease: [0.22, 1, 0.36, 1] }}
+          transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
           className="mx-auto max-w-7xl"
         >
           <p className="mb-4 max-w-full text-[11px] font-semibold uppercase leading-5 tracking-[0.28em] text-[#d8c69f] sm:mb-5 sm:tracking-[0.36em]">Boutique eco-retreat</p>
@@ -315,17 +348,17 @@ function Hero() {
             Experience peaceful stays surrounded by nature, comfort, and unforgettable views.
           </p>
           <div className="mt-8 flex w-full max-w-sm flex-col gap-3 sm:max-w-none sm:flex-row sm:gap-4 lg:mt-10">
-            <a href="#contact" className="group inline-flex min-h-12 items-center justify-center gap-3 rounded-full bg-[#f4e9d7] px-6 py-3.5 text-sm font-semibold text-forest shadow-[0_16px_40px_rgba(10,15,12,0.18)] transition duration-300 hover:-translate-y-0.5 hover:scale-[1.01] hover:bg-white sm:px-7 sm:py-4 sm:text-base">
+            <a href="#contact" className="group inline-flex min-h-12 items-center justify-center gap-3 rounded-full bg-[#f4e9d7] px-6 py-3.5 text-sm font-semibold text-forest shadow-[0_12px_28px_rgba(10,15,12,0.14)] transition duration-200 hover:-translate-y-0.5 hover:bg-white sm:px-7 sm:py-4 sm:text-base">
               Book Your Stay <ArrowRight className="transition group-hover:translate-x-1" size={18} />
             </a>
-            <a href="#stays" className="inline-flex min-h-12 items-center justify-center rounded-full border border-white/28 bg-white/8 px-6 py-3.5 text-sm font-semibold text-linen shadow-[inset_0_1px_0_rgba(255,255,255,0.16)] transition duration-300 hover:-translate-y-0.5 hover:scale-[1.01] hover:bg-white/14 sm:px-7 sm:py-4 sm:text-base lg:backdrop-blur-md">
+            <a href="#stays" className="inline-flex min-h-12 items-center justify-center rounded-full border border-white/28 bg-white/8 px-6 py-3.5 text-sm font-semibold text-linen shadow-[inset_0_1px_0_rgba(255,255,255,0.16)] transition duration-200 hover:-translate-y-0.5 hover:bg-white/14 sm:px-7 sm:py-4 sm:text-base lg:backdrop-blur-sm">
               Explore Property
             </a>
           </div>
         </motion.div>
       </div>
       <div className="absolute bottom-5 left-1/2 z-10 -translate-x-1/2 text-center text-[10px] uppercase tracking-[0.24em] text-cream/70 sm:bottom-8 sm:text-xs">
-        <motion.div animate={{ y: [0, 8, 0] }} transition={{ duration: 1.8, repeat: Infinity }} className="mx-auto mb-2 h-8 w-px bg-cream/55 sm:mb-3 sm:h-11" />
+        <motion.div animate={{ y: [0, 6, 0] }} transition={{ duration: 2.4, repeat: Infinity }} className="mx-auto mb-2 h-8 w-px bg-cream/55 sm:mb-3 sm:h-11" />
         Scroll
       </div>
     </section>
@@ -337,10 +370,10 @@ function About() {
     <section id="about" className="scroll-mt-24 bg-linen px-5 py-24 md:py-32">
       <div className="mx-auto grid max-w-7xl gap-16 lg:grid-cols-[0.95fr_1.05fr] lg:items-center">
         <Reveal>
-          <div className="relative group overflow-hidden rounded-[2.5rem] shadow-2xl">
-            <img src={images.about} alt="Warm boutique resort suite opening to nature" loading="lazy" className="h-[500px] w-full object-cover shadow-glow md:h-[620px] transition duration-1000 ease-out group-hover:scale-105 warm-grade" />
-            <div className="absolute inset-0 bg-forest/15 mix-blend-multiply transition duration-700 group-hover:bg-transparent" />
-            <div className="absolute -bottom-8 right-8 rounded-[2rem] bg-forest p-8 text-linen shadow-soft z-10">
+          <div className="relative group overflow-hidden rounded-[2rem] shadow-soft">
+            <OptimizedImage image={imageAssets.forestLounge} alt="Warm boutique resort suite opening to nature" sizes="(min-width: 1024px) 48vw, 100vw" className="h-[500px] w-full object-cover transition duration-500 ease-out group-hover:scale-[1.025] warm-grade md:h-[620px]" />
+            <div className="absolute inset-0 bg-forest/12 mix-blend-multiply transition duration-500 group-hover:bg-transparent" />
+            <div className="absolute -bottom-8 right-8 rounded-[1.5rem] bg-forest p-8 text-linen shadow-soft z-10">
               <p className="font-display text-5xl">4.9</p>
               <p className="text-sm font-semibold uppercase tracking-widest text-cream/60">Guest rating</p>
             </div>
@@ -387,11 +420,11 @@ function Stays() {
       <div className="mx-auto mt-16 grid max-w-7xl gap-7 lg:grid-cols-3">
         {rooms.map((room, index) => (
           <Reveal key={room.title} delay={index * 0.08}>
-            <article className="group overflow-hidden rounded-[2rem] bg-white/8 p-3 text-linen shadow-soft ring-1 ring-white/10">
+            <article className="group overflow-hidden rounded-[1.5rem] bg-white/8 p-3 text-linen shadow-soft ring-1 ring-white/10">
               <div className="relative h-80 overflow-hidden rounded-[1.45rem]">
-                <img src={room.image} alt={room.title} loading="lazy" className="h-full w-full object-cover transition duration-1000 ease-out group-hover:scale-110 warm-grade" />
-                <div className="absolute inset-0 bg-forest/20 opacity-0 transition-opacity duration-700 group-hover:opacity-100" />
-                <div className="absolute inset-x-4 bottom-4 rounded-2xl bg-forest/45 p-4 backdrop-blur-xl z-10">
+                <OptimizedImage image={room.image} alt={room.title} sizes="(min-width: 1024px) 31vw, 100vw" className="h-full w-full object-cover transition duration-500 ease-out group-hover:scale-[1.035] warm-grade" />
+                <div className="absolute inset-0 bg-forest/18 opacity-0 transition-opacity duration-400 group-hover:opacity-100" />
+                <div className="absolute inset-x-4 bottom-4 rounded-2xl bg-forest/50 p-4 backdrop-blur-sm z-10">
                   <p className="font-display text-3xl">{room.price}</p>
                   <p className="text-sm text-cream/75">per night</p>
                 </div>
@@ -420,6 +453,8 @@ function Stays() {
 
 function Gallery() {
   const [active, setActive] = useState(null);
+  const [visibleCount, setVisibleCount] = useState(6);
+  const visibleGallery = gallery.slice(0, visibleCount);
 
   return (
     <section id="gallery" className="scroll-mt-24 bg-linen px-5 py-24 md:py-32">
@@ -429,23 +464,24 @@ function Gallery() {
         text="A glimpse of forest mornings, warm interiors, water, stone, and open-air evenings."
       />
       <div className="masonry mx-auto mt-16 max-w-7xl">
-        {gallery.map(([alt, src], index) => (
-          <Reveal key={`${src}-${index}`} delay={(index % 3) * 0.06} className="masonry-item">
+        {visibleGallery.map(([alt, image], index) => (
+          <Reveal key={`${image.src}-${index}`} delay={(index % 3) * 0.04} className="masonry-item">
             <button
                 aria-label={`Preview ${alt}`}
-                onClick={() => setActive({ alt, src })}
-                className="group relative block w-full overflow-hidden rounded-[1.6rem] bg-forest text-left shadow-soft"
+                onClick={() => setActive({ alt, image })}
+                className="group relative block w-full overflow-hidden rounded-[1.25rem] bg-forest text-left shadow-soft contain-paint"
               >
-                <img
-                  src={src}
+                <OptimizedImage
+                  image={image}
                   alt={alt}
                   loading="lazy"
-                  className={`w-full object-cover transition duration-1000 ease-out group-hover:scale-110 warm-grade ${
+                  sizes="(min-width: 1024px) 31vw, (min-width: 640px) 48vw, 100vw"
+                  className={`w-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.035] warm-grade ${
                     index % 3 === 0 ? "h-96" : index % 3 === 1 ? "h-72" : "h-[30rem]"
                   }`}
                 />
-              <div className="absolute inset-0 bg-gradient-to-t from-forest/80 via-forest/20 to-transparent opacity-0 transition-opacity duration-500 group-hover:opacity-100" />
-              <div className="absolute inset-x-0 bottom-0 p-6 opacity-0 transition-all duration-500 translate-y-4 group-hover:opacity-100 group-hover:translate-y-0">
+              <div className="absolute inset-0 bg-gradient-to-t from-forest/78 via-forest/18 to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
+              <div className="absolute inset-x-0 bottom-0 translate-y-3 p-6 opacity-0 transition duration-300 group-hover:translate-y-0 group-hover:opacity-100">
                 <p className="font-display text-xl text-linen">{alt}</p>
                 <div className="mt-2 h-px w-8 bg-sage/60" />
               </div>
@@ -453,13 +489,24 @@ function Gallery() {
           </Reveal>
         ))}
       </div>
+      {visibleCount < gallery.length && (
+        <div className="mt-10 text-center">
+          <button
+            type="button"
+            onClick={() => setVisibleCount(gallery.length)}
+            className="rounded-full bg-forest px-6 py-3 text-sm font-semibold text-linen transition duration-200 hover:bg-moss"
+          >
+            View More Moments
+          </button>
+        </div>
+      )}
       <AnimatePresence>
         {active && (
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            className="fixed inset-0 z-[70] grid place-items-center bg-forest/90 p-4 backdrop-blur"
+            className="fixed inset-0 z-[70] grid place-items-center bg-forest/90 p-4 backdrop-blur-sm"
             onClick={() => setActive(null)}
           >
             <button aria-label="Close image preview" className="absolute right-5 top-5 grid size-11 place-items-center rounded-full bg-white/12 text-white">
@@ -469,9 +516,14 @@ function Gallery() {
               initial={{ scale: 0.96, opacity: 0 }}
               animate={{ scale: 1, opacity: 1 }}
               exit={{ scale: 0.96, opacity: 0 }}
-              src={active.src}
+              src={active.image.src}
+              srcSet={active.image.srcSet}
+              sizes="90vw"
+              width={active.image.width}
+              height={active.image.height}
               alt={active.alt}
-              className="max-h-[86vh] w-full max-w-5xl rounded-[2rem] object-contain shadow-glow"
+              decoding="async"
+              className="max-h-[86vh] w-full max-w-5xl rounded-[1.5rem] object-contain shadow-soft"
             />
           </motion.div>
         )}
@@ -483,12 +535,11 @@ function Gallery() {
 function Amenities() {
   return (
     <section id="amenities" className="relative scroll-mt-24 overflow-hidden bg-cream px-5 py-24 md:py-32">
-      <div className="absolute -left-24 top-20 size-60 rounded-full bg-sage/20 blur-2xl" />
       <SectionHeading eyebrow="Amenities" title="Everything essential, nothing excessive." text="Modern comforts sit lightly beside the landscape, supporting rest without interrupting the view." />
       <div className="mx-auto mt-14 grid max-w-7xl grid-cols-2 gap-4 md:grid-cols-3 lg:grid-cols-9">
         {amenities.map(([Icon, label], index) => (
           <Reveal key={label} delay={(index % 5) * 0.04}>
-            <div className="group grid min-h-36 place-items-center rounded-3xl bg-linen p-4 text-center shadow-soft transition hover:-translate-y-2 hover:bg-forest hover:text-linen">
+            <div className="group grid min-h-36 place-items-center rounded-2xl bg-linen p-4 text-center shadow-soft transition duration-200 hover:-translate-y-1 hover:bg-forest hover:text-linen">
               <Icon className="mb-4 text-clay transition group-hover:text-sage" />
               <p className="text-sm font-semibold">{label}</p>
             </div>
@@ -504,12 +555,12 @@ function Experiences() {
     <section className="bg-linen px-5 py-24 md:py-32">
       <SectionHeading eyebrow="Nearby Experiences" title="A landscape made for gentle adventure." text="Step out for trails, waterfalls, local meals, and luminous sunrise points within easy reach." />
       <div className="mx-auto mt-14 flex max-w-7xl snap-x gap-5 overflow-x-auto pb-4 lg:grid lg:grid-cols-3 lg:overflow-visible">
-        {experiences.map(([title, text, src], index) => (
+        {experiences.map(([title, text, image], index) => (
           <Reveal key={title} delay={(index % 3) * 0.05} className="min-w-[82vw] snap-start sm:min-w-[23rem] lg:min-w-0">
-            <article className="group overflow-hidden rounded-[2rem] bg-cream shadow-soft">
+            <article className="group overflow-hidden rounded-[1.5rem] bg-cream shadow-soft contain-paint">
               <div className="relative h-72 overflow-hidden">
-                <img src={src} alt={title} loading="lazy" className="h-full w-full object-cover transition duration-1000 ease-out group-hover:scale-110 warm-grade" />
-                <div className="absolute inset-0 bg-forest/20 opacity-0 transition-opacity duration-700 group-hover:opacity-100" />
+                <OptimizedImage image={image} alt={title} sizes="(min-width: 1024px) 31vw, 82vw" className="h-full w-full object-cover transition duration-500 ease-out group-hover:scale-[1.035] warm-grade" />
+                <div className="absolute inset-0 bg-forest/18 opacity-0 transition-opacity duration-400 group-hover:opacity-100" />
               </div>
               <div className="p-8">
                 <h3 className="font-display text-3xl font-semibold text-forest">{title}</h3>
@@ -535,7 +586,7 @@ function Testimonials() {
 
   return (
     <section className="relative overflow-hidden bg-forest px-5 py-24 text-linen md:py-32">
-      <img src="/media/4.jpg" alt="" className="absolute inset-0 h-full w-full object-cover opacity-15 mix-blend-luminosity" aria-hidden="true" />
+      <OptimizedImage image={imageAssets.forestCabin} alt="" sizes="100vw" className="absolute inset-0 h-full w-full object-cover opacity-12 mix-blend-luminosity" aria-hidden="true" />
       <div className="absolute inset-0 bg-gradient-to-b from-forest via-transparent to-forest opacity-60" />
       <SectionHeading light eyebrow="Guest Words" title="Warm stories from people who came here to pause." />
       <Reveal className="mx-auto mt-14 max-w-4xl">
@@ -577,7 +628,7 @@ function Location() {
       <SectionHeading eyebrow="Location" title="Close to nature, easy to reach." text="Set near forest trails and scenic viewpoints, with simple road access and warm arrival support." />
       <div className="mx-auto mt-14 grid max-w-7xl gap-7 lg:grid-cols-[1.25fr_0.75fr]">
         <Reveal>
-          <div className="overflow-hidden rounded-[2rem] shadow-glow">
+          <div className="overflow-hidden rounded-[1.5rem] shadow-soft">
             <iframe
               title="Wander Nature Stay map"
               src="https://www.google.com/maps?q=Coorg%20Karnataka&output=embed"

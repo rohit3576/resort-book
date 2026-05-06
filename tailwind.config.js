@@ -17,8 +17,8 @@ export default {
         body: ["Inter", "system-ui", "sans-serif"]
       },
       boxShadow: {
-        glow: "0 24px 80px rgba(20, 33, 26, 0.24)",
-        soft: "0 18px 60px rgba(20, 33, 26, 0.14)"
+        glow: "0 16px 42px rgba(20, 33, 26, 0.18)",
+        soft: "0 12px 34px rgba(20, 33, 26, 0.11)"
       }
     }
   },

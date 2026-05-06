@@ -39,7 +39,7 @@ body {
 }
 
 .warm-grade {
-  filter: sepia(0.1) contrast(1.05) saturate(1.05);
+  filter: sepia(0.08) contrast(1.03) saturate(1.04);
 }
 
 button,
@@ -47,6 +47,11 @@ a,
 input,
 textarea {
   -webkit-tap-highlight-color: transparent;
+}
+
+img,
+video {
+  display: block;
 }
 
 ::selection {
@@ -58,7 +63,7 @@ textarea {
   inset: 0;
   pointer-events: none;
   z-index: 60;
-  opacity: 0.03;
+  opacity: 0.02;
   background-image: radial-gradient(#14211a 0.7px, transparent 0.7px);
   background-size: 7px 7px;
   mix-blend-mode: multiply;
@@ -70,21 +75,31 @@ textarea {
   pointer-events: none;
   z-index: 55;
   background: radial-gradient(
-    340px circle at var(--cursor-x) var(--cursor-y),
-    rgba(168, 181, 155, 0.14),
-    transparent 44%
+    280px circle at var(--cursor-x) var(--cursor-y),
+    rgba(168, 181, 155, 0.1),
+    transparent 42%
   );
 }
 
 .glass {
   background: rgba(255, 255, 255, 0.15);
   border: 1px solid rgba(255, 255, 255, 0.22);
-  box-shadow: 0 16px 44px rgba(0, 0, 0, 0.12);
-  backdrop-filter: blur(12px);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.1);
+  backdrop-filter: blur(8px);
 }
 
 .text-balance {
   text-wrap: balance;
+}
+
+.contain-paint {
+  contain: layout paint;
+  transform: translateZ(0);
+}
+
+section:not(:first-of-type) {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 820px;
 }
 
 @media (max-width: 767px) {
@@ -94,7 +109,16 @@ textarea {
   }
 
   .glass {
-    backdrop-filter: blur(8px);
+    backdrop-filter: blur(4px);
+  }
+
+  html {
+    scroll-behavior: auto;
+  }
+
+  .group:hover img,
+  .group:hover video {
+    transform: none !important;
   }
 }
 
