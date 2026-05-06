@@ -24,8 +24,22 @@ body {
   overflow-x: hidden;
   font-family: "Inter", system-ui, sans-serif;
   background:
-    radial-gradient(circle at top, rgba(212, 188, 145, 0.12), transparent 26%),
+    radial-gradient(circle at top, rgba(212, 188, 145, 0.15), transparent 30%),
     linear-gradient(180deg, #f8f3ea 0%, #f7f1e8 48%, #f3eee4 100%);
+  color: #1a2a22;
+}
+
+.cinematic-overlay {
+  background: linear-gradient(
+    to bottom,
+    rgba(20, 33, 26, 0.3) 0%,
+    rgba(20, 33, 26, 0.1) 50%,
+    rgba(20, 33, 26, 0.4) 100%
+  );
+}
+
+.warm-grade {
+  filter: sepia(0.1) contrast(1.05) saturate(1.05);
 }
 
 button,

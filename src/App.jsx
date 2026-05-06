@@ -25,11 +25,11 @@ import {
 import { AnimatePresence, motion, useScroll, useTransform } from "framer-motion";
 
 const images = {
-  hero: "/media/1.jpg",
-  about: "/media/2.jpg",
+  hero: "/media/eveing.jpg",
+  about: "/media/1.jpg",
   cove: "/media/3.jpg",
   cabin: "/media/4.jpg",
-  suite: "/media/5.jpg"
+  suite: "/media/premium bedroom.jpg"
 };
 
 const videos = {
@@ -40,12 +40,16 @@ const videos = {
 const gallery = [
   ["Forest arrival lounge", "/media/1.jpg"],
   ["Sunlit pool deck", "/media/2.jpg"],
-  ["Cabin breakfast", "/media/3.jpg"],
-  ["Valley evening", "/media/4.jpg"],
-  ["Premium bedroom", "/media/5.jpg"],
-  ["Nature trail", "/media/6.jpg"],
-  ["Bonfire night", "/media/1.jpg"],
-  ["Mountain patio", "/media/2.jpg"]
+  ["Riverside escape", "/media/3.jpg"],
+  ["Cozy forest cabin", "/media/4.jpg"],
+  ["Premium bedroom", "/media/premium bedroom.jpg"],
+  ["Nature trail", "/media/Nature Trails.jpg"],
+  ["Bonfire night", "/media/Campfire Nights.jpg"],
+  ["Mountain patio", "/media/eveing.jpg"],
+  ["Local delicacies", "/media/Local Food.jpg"],
+  ["Sunrise viewpoints", "/media/Sunrise Spots.jpg"],
+  ["Forest trekking", "/media/Trekking.jpg"],
+  ["Hidden waterfalls", "/media/Waterfalls.jpg"]
 ];
 
 const rooms = [
@@ -85,12 +89,12 @@ const amenities = [
 ];
 
 const experiences = [
-  ["Trekking", "Guided ridge walks through shaded forest paths.", "/media/6.jpg"],
-  ["Campfire Nights", "Slow evenings with warm drinks, stories, and stars.", "/media/1.jpg"],
-  ["Waterfalls", "Seasonal waterfall visits a short scenic drive away.", "/media/3.jpg"],
-  ["Local Food", "Regional meals made with fresh nearby produce.", "/media/2.jpg"],
-  ["Nature Trails", "Quiet self-led walks for photographers and bird lovers.", "/media/4.jpg"],
-  ["Sunrise Spots", "Private viewpoints for golden, unhurried mornings.", "/media/5.jpg"]
+  ["Trekking", "Guided ridge walks through shaded forest paths.", "/media/Trekking.jpg"],
+  ["Campfire Nights", "Slow evenings with warm drinks, stories, and stars.", "/media/Campfire Nights.jpg"],
+  ["Waterfalls", "Seasonal waterfall visits a short scenic drive away.", "/media/Waterfalls.jpg"],
+  ["Local Food", "Regional meals made with fresh nearby produce.", "/media/Local Food.jpg"],
+  ["Nature Trails", "Quiet self-led walks for photographers and bird lovers.", "/media/Nature Trails.jpg"],
+  ["Sunrise Spots", "Private viewpoints for golden, unhurried mornings.", "/media/Sunrise Spots.jpg"]
 ];
 
 const testimonials = [
@@ -125,10 +129,10 @@ function SectionHeading({ eyebrow, title, text, light = false }) {
       <p className={`mb-4 text-xs font-semibold uppercase tracking-[0.32em] ${light ? "text-sage" : "text-clay"}`}>
         {eyebrow}
       </p>
-      <h2 className={`font-display text-4xl font-semibold leading-tight md:text-6xl ${light ? "text-linen" : "text-forest"}`}>
+      <h2 className={`font-display text-4xl font-semibold leading-[1.1] md:text-6xl ${light ? "text-linen" : "text-forest"}`}>
         {title}
       </h2>
-      {text && <p className={`mx-auto mt-5 max-w-2xl leading-8 ${light ? "text-cream/75" : "text-forest/68"}`}>{text}</p>}
+      {text && <p className={`mx-auto mt-6 max-w-2xl text-lg leading-relaxed ${light ? "text-cream/75" : "text-forest/68"}`}>{text}</p>}
     </Reveal>
   );
 }
@@ -282,14 +286,15 @@ function Hero() {
         preload="metadata"
         disablePictureInPicture
         poster={images.hero}
-        className="absolute inset-0 h-full w-full object-cover"
-        style={parallax ? { y, scale: 1.08 } : { scale: 1.01 }}
+        className="absolute inset-0 h-full w-full object-cover warm-grade"
+        style={parallax ? { y, scale: 1.1 } : { scale: 1.02 }}
       >
         <source src={mobileVideo ? videos.heroMobile : videos.heroDesktop} type="video/mp4" />
       </motion.video>
-      <img src={images.hero} alt="Luxury nature resort surrounded by forest" className="absolute inset-0 -z-10 h-full w-full object-cover" aria-hidden="true" />
-      <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(7,12,10,0.28)_0%,rgba(10,18,15,0.28)_18%,rgba(12,20,17,0.48)_52%,rgba(16,28,22,0.88)_100%)]" />
-      <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_28%,rgba(212,170,111,0.18),transparent_34%),radial-gradient(circle_at_16%_18%,rgba(168,181,155,0.12),transparent_24%)]" />
+      <img src={images.hero} alt="Luxury nature resort surrounded by forest" className="absolute inset-0 -z-10 h-full w-full object-cover warm-grade" aria-hidden="true" />
+      <div className="absolute inset-0 cinematic-overlay z-0" />
+      <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(7,12,10,0.45)_0%,rgba(10,18,15,0.35)_18%,rgba(12,20,17,0.65)_52%,rgba(16,28,22,0.95)_100%)]" />
+      <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_28%,rgba(212,170,111,0.25),transparent_34%),radial-gradient(circle_at_16%_18%,rgba(168,181,155,0.2),transparent_24%)]" />
       <div className="absolute left-[8%] top-[20%] hidden size-44 rounded-full bg-sage/18 blur-2xl md:block" />
       <div className="absolute bottom-[14%] right-[10%] hidden size-56 rounded-full bg-clay/16 blur-2xl md:block" />
       <div className="relative z-10 flex min-h-dvh items-center px-4 pb-24 pt-28 sm:px-5 sm:pt-32 lg:pt-24">
@@ -330,27 +335,27 @@ function Hero() {
 function About() {
   return (
     <section id="about" className="scroll-mt-24 bg-linen px-5 py-24 md:py-32">
-      <div className="mx-auto grid max-w-7xl gap-12 lg:grid-cols-[0.95fr_1.05fr] lg:items-center">
+      <div className="mx-auto grid max-w-7xl gap-16 lg:grid-cols-[0.95fr_1.05fr] lg:items-center">
         <Reveal>
-          <div className="relative group overflow-hidden rounded-[2rem]">
-            <img src={images.about} alt="Warm boutique resort suite opening to nature" loading="lazy" className="h-[460px] w-full object-cover shadow-glow md:h-[560px] transition duration-1000 group-hover:scale-105" />
-            <div className="absolute inset-0 bg-forest/10 mix-blend-multiply transition duration-700 group-hover:bg-transparent" />
-            <div className="absolute -bottom-7 right-6 rounded-3xl bg-forest p-6 text-linen shadow-soft z-10">
-              <p className="font-display text-4xl">4.9</p>
-              <p className="text-sm text-cream/72">Guest rating</p>
+          <div className="relative group overflow-hidden rounded-[2.5rem] shadow-2xl">
+            <img src={images.about} alt="Warm boutique resort suite opening to nature" loading="lazy" className="h-[500px] w-full object-cover shadow-glow md:h-[620px] transition duration-1000 ease-out group-hover:scale-105 warm-grade" />
+            <div className="absolute inset-0 bg-forest/15 mix-blend-multiply transition duration-700 group-hover:bg-transparent" />
+            <div className="absolute -bottom-8 right-8 rounded-[2rem] bg-forest p-8 text-linen shadow-soft z-10">
+              <p className="font-display text-5xl">4.9</p>
+              <p className="text-sm font-semibold uppercase tracking-widest text-cream/60">Guest rating</p>
             </div>
           </div>
         </Reveal>
         <Reveal delay={0.12}>
-          <p className="mb-4 text-xs font-semibold uppercase tracking-[0.32em] text-clay">Our Story</p>
-          <h2 className="font-display text-4xl font-semibold leading-tight text-forest md:text-6xl">
-            Built for slower mornings, softer evenings, and deeper breaths.
+          <p className="mb-5 text-xs font-bold uppercase tracking-[0.4em] text-clay/80">Our Story</p>
+          <h2 className="font-display text-4xl font-semibold leading-[1.15] text-forest md:text-6xl">
+            Built for slower mornings and deeper breaths.
           </h2>
-          <p className="mt-6 leading-8 text-forest/68">
-            Wander Nature Stay blends refined comfort with the quiet rhythm of the outdoors. Wake to filtered mountain light, eat fresh local meals, spend afternoons on forest trails, and return to warm rooms designed for rest.
+          <p className="mt-8 text-lg leading-relaxed text-forest/75">
+            Wander Nature Stay blends refined comfort with the quiet rhythm of the outdoors. Wake to filtered mountain light, eat fresh local meals, and return to warm rooms designed for rest.
           </p>
-          <p className="mt-4 leading-8 text-forest/68">
-            Every detail is curated to feel calm and grounded, from the natural textures and private decks to intimate bonfire evenings under open skies.
+          <p className="mt-5 text-lg leading-relaxed text-forest/75">
+            Every detail is curated to feel calm and grounded, from the natural textures to intimate bonfire evenings under open skies.
           </p>
           <div className="mt-10 grid grid-cols-1 gap-4 sm:grid-cols-3">
             {[
@@ -384,8 +389,9 @@ function Stays() {
           <Reveal key={room.title} delay={index * 0.08}>
             <article className="group overflow-hidden rounded-[2rem] bg-white/8 p-3 text-linen shadow-soft ring-1 ring-white/10">
               <div className="relative h-80 overflow-hidden rounded-[1.45rem]">
-                <img src={room.image} alt={room.title} loading="lazy" className="h-full w-full object-cover transition duration-700 group-hover:scale-110" />
-                <div className="absolute inset-x-4 bottom-4 rounded-2xl bg-forest/45 p-4 backdrop-blur-xl">
+                <img src={room.image} alt={room.title} loading="lazy" className="h-full w-full object-cover transition duration-1000 ease-out group-hover:scale-110 warm-grade" />
+                <div className="absolute inset-0 bg-forest/20 opacity-0 transition-opacity duration-700 group-hover:opacity-100" />
+                <div className="absolute inset-x-4 bottom-4 rounded-2xl bg-forest/45 p-4 backdrop-blur-xl z-10">
                   <p className="font-display text-3xl">{room.price}</p>
                   <p className="text-sm text-cream/75">per night</p>
                 </div>
@@ -426,18 +432,18 @@ function Gallery() {
         {gallery.map(([alt, src], index) => (
           <Reveal key={`${src}-${index}`} delay={(index % 3) * 0.06} className="masonry-item">
             <button
-              aria-label={`Preview ${alt}`}
-              onClick={() => setActive({ alt, src })}
-              className="group relative block w-full overflow-hidden rounded-[1.6rem] bg-forest text-left shadow-soft"
-            >
-              <img
-                src={src}
-                alt={alt}
-                loading="lazy"
-                className={`w-full object-cover transition duration-1000 ease-out group-hover:scale-110 ${
-                  index % 3 === 0 ? "h-96" : index % 3 === 1 ? "h-72" : "h-[30rem]"
-                }`}
-              />
+                aria-label={`Preview ${alt}`}
+                onClick={() => setActive({ alt, src })}
+                className="group relative block w-full overflow-hidden rounded-[1.6rem] bg-forest text-left shadow-soft"
+              >
+                <img
+                  src={src}
+                  alt={alt}
+                  loading="lazy"
+                  className={`w-full object-cover transition duration-1000 ease-out group-hover:scale-110 warm-grade ${
+                    index % 3 === 0 ? "h-96" : index % 3 === 1 ? "h-72" : "h-[30rem]"
+                  }`}
+                />
               <div className="absolute inset-0 bg-gradient-to-t from-forest/80 via-forest/20 to-transparent opacity-0 transition-opacity duration-500 group-hover:opacity-100" />
               <div className="absolute inset-x-0 bottom-0 p-6 opacity-0 transition-all duration-500 translate-y-4 group-hover:opacity-100 group-hover:translate-y-0">
                 <p className="font-display text-xl text-linen">{alt}</p>
@@ -501,13 +507,13 @@ function Experiences() {
         {experiences.map(([title, text, src], index) => (
           <Reveal key={title} delay={(index % 3) * 0.05} className="min-w-[82vw] snap-start sm:min-w-[23rem] lg:min-w-0">
             <article className="group overflow-hidden rounded-[2rem] bg-cream shadow-soft">
-              <div className="relative h-64 overflow-hidden">
-                <img src={src} alt={title} loading="lazy" className="h-full w-full object-cover transition duration-1000 group-hover:scale-110" />
+              <div className="relative h-72 overflow-hidden">
+                <img src={src} alt={title} loading="lazy" className="h-full w-full object-cover transition duration-1000 ease-out group-hover:scale-110 warm-grade" />
                 <div className="absolute inset-0 bg-forest/20 opacity-0 transition-opacity duration-700 group-hover:opacity-100" />
               </div>
-              <div className="p-6">
+              <div className="p-8">
                 <h3 className="font-display text-3xl font-semibold text-forest">{title}</h3>
-                <p className="mt-3 leading-7 text-forest/65">{text}</p>
+                <p className="mt-4 text-lg leading-relaxed text-forest/65">{text}</p>
               </div>
             </article>
           </Reveal>
